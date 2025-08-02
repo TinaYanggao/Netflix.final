@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Netflix Inspired Page</title>
+
+  <!-- Bootstrap CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Fonts: Netflix-style -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: black;
+      color: white;
+    }
+
+    .netflix-hero {
+      width: 100%;
+      height: 100vh;
+      background: url('resumepicture/net.jpg') no-repeat center center/cover;
+      position: relative;
+    }
+
+    .netflix-button {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      background-color: #e50914;
+      color: white;
+      border: none;
+      padding: 10px 40px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+      letter-spacing: 2px;
+    }
+
+    .netflix-button:hover {
+      background-color: #b0060f;
+    }
+
+    .black-section {
+      height: 100vh;
+      background-color: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .who-watching-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      margin-bottom: 40px;
+    }
+
+    .profile-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 4px solid #e50914; /* red border */
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .profile-box img {
+      width: 180px;
+      height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-box img:hover {
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+
+    .profile-name {
+      margin-top: 15px;
+      font-size: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1px;
+      color: white;
+    }
+
+    .profile-link {
+      text-decoration: none;
+      color: white;
+    }
+
+    .profile-link:hover {
+      color: #e50914;
+    }
+
+    /* Second Black Section */
+    #secondSection {
+      height: 100vh;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+    }
+
+    .netflix-banner {
+  background: url('resumepicture/barkada.jpg') no-repeat center center/cover;
+  height: 100vh;
+  position: relative;
+  color: white;
+}
+
+.netflix-banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0,0,0,0.4));
+  z-index: 1;
+}
+
+.netflix-banner-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px;
+  top: 30%;
+  max-width: 600px;
+}
+
+.netflix-original {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #e50914;
+}
+
+.original-label {
+  color: white;
+}
+
+.show-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 60px;
+  margin-top: 10px;
+}
+
+.resume-desc {
+  font-size: 16px;
+  max-width: 500px;
+  color: #ccc;
+}
+
+.resume-photo-box {
+  border: 4px solid #e50914;
+  padding: 6px;
+  display: inline-block;
+  border-radius: 8px;
+}
+
+.resume-photo {
+  width: 240px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+#resumeContent {
+    background-color: #000;
+    color: #fff;
+    padding: 50px 20px;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .season-title {
+    font-size: 2rem;
+    color: #e50914; /* Netflix red */
+    margin-bottom: 2rem;
+  }
+
+  .episode-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .episode-box {
+    position: relative;
+    background: linear-gradient(to right, #111, #222);
+    border: 2px solid #e50914;
+    padding: 20px 30px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+
+  .episode-box:hover {
+    transform: scale(1.02);
+  }
+
+  .episode-title {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 0;
+  }
+
+  .episode-content {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease, max-height 0.4s ease;
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #ccc;
+  }
+
+  .episode-box:hover .episode-content {
+    opacity: 1;
+    max-height: 150px;
+  }
+
+body {
+  background-color: #000;
+  margin: 0;
+  padding: 0;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.netflix-horizontal-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.trending-title {
+  font-size: 2rem;
+  color: white;
+  text-align: center;
+  margin-bottom: 30px;
+  background-color: #e50914;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.horizontal-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.horizontal-card {
+  background: linear-gradient(to bottom right, #111, #333);
+  color: white;
+  width: 300px;
+  min-height: 400px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+  padding: 30px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+}
+
+.horizontal-rank {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #e50914;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+.horizontal-content h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.horizontal-content p {
+  font-size: 0.95rem;
+  margin: 5px 0;
+  color: #ccc;
+}
+
+.comment-section-wrapper {
+    background-color: #111;
+    border-top: 5px solid #e50914;
+    padding: 40px 20px;
+    margin-top: auto;
+    width: 100%;
+    box-shadow: 0 -5px 20px rgba(229, 9, 20, 0.5);
+    transition: background-color 0.3s ease;
+  }
+
+  .comment-section-wrapper:hover {
+    background-color: #191919;
+  }
+
+  #commentForm {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  #commentForm input,
+  #commentForm textarea {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+  }
+
+  #commentForm button {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    font-size: 20px;
+    padding: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  #commentForm button:hover {
+    background-color: #b0060f;
+  }
+
+  #comments {
+    margin-top: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .comment {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-left: 5px solid #e50914;
+    margin-bottom: 20px;
+    border-radius: 5px;
+  }
+
+  .comment strong {
+    color: #e50914;
+    font-size: 20px;
+  }
+
+  .comment p {
+    margin-top: 10px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .btn:hover {
+  background-color: #b0060f !important;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- Netflix Hero Section -->
+  <div class="netflix-hero">
+    <button class="netflix-button" onclick="scrollToSection()">CLICK</button>
+  </div>
+
+  <!-- Who's Watching Section -->
+  <div class="black-section" id="blackSection">
+    <div class="who-watching-title">Who's Watching?</div>
+    <a href="#secondSection" class="profile-link">
+      <div class="profile-box">
+        <img src="resumepicture/resumephoto.jpg" alt="Profile Photo" />
+        <div class="profile-name">TINA</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Second Section -->
+  <div class="black-section" id="secondSection">
+    <div>Welcome to TINA's Resume Netflix World 🎬</div>
+  </div>
+
+  <script>
+    function scrollToSection() {
+      document.getElementById('blackSection').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+  <div class="netflix-banner">
+  <div class="netflix-banner-overlay"></div>
+  <div class="netflix-banner-content text-start text-white">
+    <!-- Netflix Original Label -->
+    <div class="netflix-original">NETFLIX <span class="original-label">ORIGINAL</span></div>
+    
+    <!-- Your Name as Show Title -->
+    <div class="show-title">Christinalyn B. Yanggao</div>
+
+    <!-- Buttons -->
+    <div class="mt-3">
+      <a href="#resumeContent" class="btn btn-light me-2">▶ Play</a>
+      <button class="btn btn-outline-light">+ My List</button>
+    </div>
+
+    <!-- Resume Description -->
+    <div class="resume-desc mt-4">
+      <strong>Resume</strong><br/>
+      Detail-oriented and motivated 3rd-year Bachelor of Science in Information Technology student seeking a position to apply honed technical and analytical skills while expanding knowledge in a professional working environment. 
+    </div>
+  </div>
+</div>
+
+<div id="resumeContent">
+  <h2 class="season-title">🎬 Season 1: Education</h2>
+
+  <div class="episode-container">
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 1: Elementary</h4>
+      <div class="episode-content">
+        <strong>Bamban Central Elementary School</strong><br>
+        2011 – 2016
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 2: Junior High</h4>
+      <div class="episode-content">
+        <strong>San Roque National High School</strong><br>
+        2017 – 2021<br>
+        Graduated
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 3: Senior High</h4>
+      <div class="episode-content">
+        <strong>Centro Colegio de Tarlac</strong><br>
+        2021 – 2023<br>
+        Humanities and Social Science
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 4: College</h4>
+      <div class="episode-content">
+        <strong>Dominican College of Tarlac, Inc.</strong><br>
+        3rd Year College | 2023 – Present<br>
+        Bachelor of Science in Information Technology
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="resumeContent">
+  <h2 class="season-title">🎬 Season 2: Professional Skills</h2>
+
+  <div class="episode-container">
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 1: Team Dynamics</h4>
+      <div class="episode-content">
+        Cooperative and supportive team player
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 2: Adaptability</h4>
+      <div class="episode-content">
+        Quick to adjust to new situations
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 3: Communication</h4>
+      <div class="episode-content">
+        Clear and effective communicator
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 4: Versatility</h4>
+      <div class="episode-content">
+        Flexible and able to take on various roles
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 5: Integrity</h4>
+      <div class="episode-content">
+        Strong moral values and integrity
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 6: Creativity</h4>
+      <div class="episode-content">
+        Innovative thinker with a creative approach
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="resumeContent">
+  <h2 class="season-title">🎬 Season 3: Technical Skills</h2>
+
+  <div class="episode-container">
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 1: MS Office Suite</h4>
+      <div class="episode-content">
+        Proficient in Microsoft Word, PowerPoint, and Excel
+      </div>
+    </div>
+
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 2: Programming Languages</h4>
+      <div class="episode-content">
+        Familiar with JavaScript and HTML
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="resumeContent">
+  <h2 class="season-title">🎬 Season 4: Projects & Experience</h2>
+
+  <div class="episode-container">
+    <!-- Episode 1: Gym Manager -->
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 1: Gym Manager</h4>
+      <div class="episode-content">
+        A gym membership management system developed using <span style="color: violet; font-weight: bold;">Visual Studio</span>. 
+    Simulates tracking of members, schedules, and fees using form controls and basic logic flow — no database used.
+    Designed with a focus on clean UI and user navigation.
+      </div>
+    </div>
+
+    <!-- Episode 2: BarangayConnect -->
+    <div class="episode-box">
+      <h4 class="episode-title">📺 Episode 2: BarangayConnect</h4>
+      <div class="episode-content">
+        A mobile application that helps residents report incidents, request documents, and stay updated on barangay announcements. 
+        Contributed to UI/UX design, documentation, and testing.
+      </div>
+    </div>
+
+    <!-- Episode 3: ReadN'Reflect -->
+<!-- Episode 3: ReadN'Reflect -->
+<div class="episode-box">
+  <h4 class="episode-title">📺 Episode 3: ReadN'Reflect</h4>
+  <div class="episode-content">
+    A personal diary app made with <span style="color: #42a5f5; font-weight: bold;">Flutter</span>, 
+    <span style="color: #00bfa5; font-weight: bold;">Dart</span>, and 
+    <span style="color: #f48fb1; font-weight: bold;">Android Studio</span>. 
+    Users can write journal entries, rate and reflect on books, and view dynamic visuals based on the current weather.
+    It includes a comment section, and a clean, user-friendly interface.
+  </div>
+</div>
+
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="netflix-horizontal-section">
+  <h2 class="trending-title">📈 Trending in the Philippines</h2>
+
+  <div class="horizontal-container">
+    
+    <!-- CARD 1 -->
+    <div class="horizontal-card">
+      <div class="horizontal-rank">1</div>
+      <div class="horizontal-content">
+        <h3>Contact Info</h3>
+        <p>📞 09292525633</p>
+        <p>📧 yanggaochristinalyn@gmail.com</p>
+        <p>🏠 Blk 8 Lot 15, Pueblo Real, Anupul, Bamban, Tarlac</p>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="horizontal-card">
+      <div class="horizontal-rank">2</div>
+      <div class="horizontal-content">
+        <h3>Personal Data</h3>
+        <p>🎂 August 28, 2005</p>
+        <p>📏 5'2"</p>
+        <p>✝️ Roman Catholic</p>
+        <p>🗣️ Tagalog, English, Kapampangan</p>
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="horizontal-card">
+      <div class="horizontal-rank">3</div>
+      <div class="horizontal-content">
+        <h3>Personal Statement</h3>
+        <p>"In a world full of noise, I choose to move with quiet strength and clear purpose — always learning, always growing, always grounded."</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="comment-section-wrapper">
+  <form id="commentForm">
+    <input type="text" id="commentName" placeholder="Your name" required>
+    <textarea id="commentText" placeholder="Write your comment..." rows="4" required></textarea>
+    <button type="submit">Post Comment</button>
+  </form>
+
+  <div id="comments"></div>
+</div>
+
+<script>
+  document.getElementById('commentForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('commentName').value;
+    const text = document.getElementById('commentText').value;
+
+    const commentDiv = document.createElement('div');
+    commentDiv.classList.add('comment');
+    commentDiv.innerHTML = `<strong>${name}</strong><p>${text}</p>`;
+
+    document.getElementById('comments').appendChild(commentDiv);
+    this.reset();
+  });
+</script>
+
+
+<footer style="text-align: center; padding: 20px; background-color: #141414; color: #e5e5e5; font-size: 14px; font-family: 'Arial', sans-serif;">
+  <span style="color: #e50914;">Copyright © 2025</span> – 
+  Developed by <strong style="color: #ffffff;">Christinalyn B. Yanggao</strong>. All Rights Reserved.
+</footer>
+
+<!-- Centered Netflix-Style Download Resume Button -->
+<div style="text-align: center; margin-top: 30px;">
+  <a href="resumepicture/Christinalyn_Yanggao_Resume.pdf" 
+     download 
+     class="btn"
+     style="background-color: #e50914; color: white; padding: 15px 35px; font-size: 18px; border-radius: 8px; letter-spacing: 1px; text-transform: uppercase; font-family: 'Bebas Neue', sans-serif; transition: background 0.3s ease;">
+    ⬇ Download Resume
+  </a>
+</div>
+
+
+
+
+
+</body>
+</html>
